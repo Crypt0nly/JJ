@@ -9,7 +9,7 @@ const Dashboard = (() => {
     const h = new Date().getHours();
     const name = S().settings.name;
     const base = h < 5 ? 'Late night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-    return base + (name ? ', ' + name.split(' ')[0] : '') + (h < 5 ? ' 🌙' : ' 👋');
+    return base + (name ? ', ' + esc(name.split(' ')[0]) : '') + (h < 5 ? ' 🌙' : ' 👋');
   }
 
   function render(root) {

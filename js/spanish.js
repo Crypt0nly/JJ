@@ -95,6 +95,9 @@ const Spanish = (() => {
   }
 
   function render(root) {
+    // rebuild the session on every full render: grading re-draws locally without
+    // passing here, while navigation/import/reset/midnight must not show stale cards
+    if (tab === 'review') session = LangCore.makeSession(S());
     const sum = summary();
     root.innerHTML =
       '<div class="view-head"><div><h1>🇪🇸 Español</h1>' +
@@ -108,8 +111,7 @@ const Spanish = (() => {
 
     $$('.lang-tab', root).forEach(b => b.onclick = () => {
       tab = b.getAttribute('data-tab');
-      if (tab === 'review') session = LangCore.makeSession(S());
-      App.refresh();
+      App.refresh(); // render() builds a fresh review session
     });
 
     if (tab === 'today') {

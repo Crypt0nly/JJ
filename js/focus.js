@@ -62,11 +62,12 @@ const Focus = (() => {
     toast(workMin + ' min focus / ' + breakMin + ' min break');
   }
 
-  function logSession(minutes, label) {
+  function logSession(minutes, label, endedTs) {
     if (minutes < 1) return;
+    const ended = endedTs ? new Date(endedTs) : new Date();
     S().focusSessions.push({
-      id: uid(), date: todayISO(), minutes: Math.round(minutes),
-      label: (label || '').trim(), ts: new Date().toISOString(),
+      id: uid(), date: toISO(ended), minutes: Math.round(minutes),
+      label: (label || '').trim(), ts: ended.toISOString(),
     });
     Store.save();
   }
@@ -94,8 +95,13 @@ const Focus = (() => {
   /* called on app boot: recover a timer that ran out while the tab was closed */
   function init() {
     const t = timer();
+    if (t && typeof t.remainSec !== 'number') { // malformed (e.g. odd imported backup)
+      S().focusTimer = null;
+      Store.save();
+      return;
+    }
     if (t && t.running && t.endTs <= Date.now()) {
-      if (t.mode === 'work') logSession(t.totalSec / 60, t.label);
+      if (t.mode === 'work') logSession(t.totalSec / 60, t.label, t.endTs); // log under the day it actually finished
       S().focusTimer = freshTimer(t.mode === 'work' ? 'break' : 'work');
       S().focusTimer.label = t.label;
       Store.save();

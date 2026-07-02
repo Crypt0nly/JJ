@@ -31,14 +31,17 @@ const App = (() => {
   }
 
   function render() {
-    current = routeFromHash();
+    const next = routeFromHash();
+    const routeChanged = next !== current;
+    current = next;
     renderNav();
     const view = $('#view');
     // fresh container each render so per-view event listeners don't stack up
     const box = document.createElement('div');
+    const keepY = routeChanged ? 0 : window.scrollY; // in-place refreshes keep scroll position
     view.replaceChildren(box);
     Views[current].render(box);
-    window.scrollTo(0, 0);
+    window.scrollTo(0, keepY);
   }
 
   function refresh() { render(); }
@@ -108,8 +111,14 @@ const App = (() => {
         Tasks.checkReminders();
         checkDailyReminder();
         if (todayISO() !== day) { // midnight rollover: new day, fresh dashboard
-          day = todayISO();
-          refresh();
+          // don't wipe in-flight typing or an open modal; retry on a later tick
+          const ae = document.activeElement;
+          const busy = (ae && ae.matches('input, textarea, select')) ||
+            $('#modal-root').childElementCount > 0;
+          if (!busy) {
+            day = todayISO();
+            refresh();
+          }
         }
       }
     }, 1000);

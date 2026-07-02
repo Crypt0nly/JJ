@@ -8,10 +8,11 @@ const Tasks = (() => {
   function add(data) {
     const t = Object.assign({
       id: uid(), title: '', notes: '', due: '', time: '', priority: 'med',
-      repeat: 'none', tag: '', done: false,
+      repeat: 'none', tag: '', done: false, anchorDay: 0,
       createdAt: new Date().toISOString(), completedAt: null, notifiedAt: null,
     }, data);
     if (!t.title.trim()) return null;
+    if (t.repeat === 'monthly' && t.due && !t.anchorDay) t.anchorDay = fromISO(t.due).getDate();
     S().tasks.push(t);
     Store.save();
     return t;
@@ -23,6 +24,7 @@ const Tasks = (() => {
     const dueChanged = (data.due !== undefined && data.due !== t.due) || (data.time !== undefined && data.time !== t.time);
     Object.assign(t, data);
     if (dueChanged) t.notifiedAt = null;
+    if (t.repeat === 'monthly' && t.due && (dueChanged || !t.anchorDay)) t.anchorDay = fromISO(t.due).getDate();
     Store.save();
   }
 
@@ -31,16 +33,34 @@ const Tasks = (() => {
     Store.save();
   }
 
-  function nextDue(due, repeat) {
+  /* anchorDay keeps monthly tasks pinned to their original day-of-month
+     (a task on the 31st clamps to Feb 28 but returns to the 31st in March) */
+  function nextDue(due, repeat, anchorDay) {
     const today = todayISO();
     let next = due || today;
     do {
       if (repeat === 'daily') next = addDaysISO(next, 1);
       else if (repeat === 'weekly') next = addDaysISO(next, 7);
-      else if (repeat === 'monthly') next = addMonthsISO(next, 1);
+      else if (repeat === 'monthly') {
+        const d = fromISO(next);
+        const target = anchorDay || fromISO(due || today).getDate();
+        d.setDate(1);
+        d.setMonth(d.getMonth() + 1);
+        const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+        d.setDate(Math.min(target, last));
+        next = toISO(d);
+      }
       else return null;
     } while (next <= today);
     return next;
+  }
+
+  /* the spawned next occurrence of a recurring task, if it's still open and untouched */
+  function findSpawned(t) {
+    const nd = nextDue(t.due, t.repeat, t.anchorDay);
+    return S().tasks.find(x =>
+      !x.done && x.id !== t.id && x.title === t.title && x.repeat === t.repeat &&
+      x.due === nd && x.time === t.time);
   }
 
   function toggle(id) {
@@ -48,12 +68,19 @@ const Tasks = (() => {
     if (!t) return;
     t.done = !t.done;
     t.completedAt = t.done ? new Date().toISOString() : null;
-    if (t.done && t.repeat && t.repeat !== 'none') {
-      add({
-        title: t.title, notes: t.notes, due: nextDue(t.due, t.repeat), time: t.time,
-        priority: t.priority, repeat: t.repeat, tag: t.tag,
-      });
-      toast('🔁 Next "' + t.title + '" scheduled');
+    if (t.repeat && t.repeat !== 'none') {
+      if (t.done) {
+        if (!findSpawned(t)) { // re-completing after an undo must not duplicate
+          add({
+            title: t.title, notes: t.notes, due: nextDue(t.due, t.repeat, t.anchorDay), time: t.time,
+            priority: t.priority, repeat: t.repeat, tag: t.tag, anchorDay: t.anchorDay,
+          });
+          toast('🔁 Next "' + t.title + '" scheduled');
+        }
+      } else {
+        const spawned = findSpawned(t); // undo: retract the occurrence we just spawned
+        if (spawned) S().tasks = S().tasks.filter(x => x.id !== spawned.id);
+      }
     }
     Store.save();
   }

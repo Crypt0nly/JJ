@@ -32,22 +32,28 @@ const Store = (() => {
 
   let state = defaults();
 
+  /* merge saved data over defaults per top-level key, rejecting type mismatches,
+     so both load() and importJSON() tolerate partial/older data */
+  function mergeIntoDefaults(saved) {
+    const out = defaults();
+    for (const k of Object.keys(out)) {
+      if (saved[k] === undefined) continue;
+      const base = out[k], val = saved[k];
+      if (Array.isArray(base)) {
+        if (Array.isArray(val)) out[k] = val;
+      } else if (base && typeof base === 'object') {
+        if (val && typeof val === 'object' && !Array.isArray(val)) out[k] = Object.assign({}, base, val);
+      } else {
+        out[k] = val;
+      }
+    }
+    return out;
+  }
+
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) {
-        const saved = JSON.parse(raw);
-        const base = defaults();
-        // shallow merge per top-level key so new fields appear after updates
-        for (const k of Object.keys(base)) {
-          if (saved[k] === undefined) continue;
-          if (base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]) && saved[k] && typeof saved[k] === 'object') {
-            state[k] = Object.assign({}, base[k], saved[k]);
-          } else {
-            state[k] = saved[k];
-          }
-        }
-      }
+      if (raw) state = mergeIntoDefaults(JSON.parse(raw));
     } catch (e) {
       console.error('Failed to load state, starting fresh', e);
     }
@@ -69,10 +75,11 @@ const Store = (() => {
 
   function importJSON(text) {
     const parsed = JSON.parse(text); // throws on invalid
-    if (!parsed || typeof parsed !== 'object' || !parsed.settings) {
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) ||
+        !parsed.settings || typeof parsed.settings !== 'object') {
       throw new Error('Not a LifeOS backup file');
     }
-    state = Object.assign(defaults(), parsed);
+    state = mergeIntoDefaults(parsed);
     save();
   }
 

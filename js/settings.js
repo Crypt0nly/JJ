@@ -66,6 +66,7 @@ const Settings = (() => {
     };
     $('#st-import', root).addEventListener('change', (e) => {
       const file = e.target.files[0];
+      e.target.value = ''; // allow re-selecting the same file after a cancel/failure
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
