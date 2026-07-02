@@ -72,7 +72,7 @@ const App = (() => {
     const m = openModal(
       '<h2>⚡ Welcome to LifeOS</h2>' +
       '<p class="muted">Your personal system for tasks, habits, focus, content, journaling — plus a daily 🇪🇸 Spanish coach and 🇷🇺 Russian challenges. Everything is stored privately in this browser.</p>' +
-      '<label class="field">What’s your name?<input id="wl-name" maxlength="40" placeholder="Your name"></label>' +
+      '<label class="field">What’s your name?<input id="wl-name" maxlength="40" placeholder="Your name" value="' + esc(Store.state.settings.name) + '"></label>' +
       '<div class="modal-actions"><button class="btn" id="wl-go">Let’s go 🚀</button></div>'
     );
     const finish = () => {

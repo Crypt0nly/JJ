@@ -8,7 +8,7 @@ const Store = (() => {
     return {
       version: 1,
       settings: {
-        name: '',
+        name: 'Janine',
         theme: 'dark',
         reminderTime: '19:00',
         focusMin: 25,
