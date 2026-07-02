@@ -100,12 +100,17 @@ const App = (() => {
     welcome();
 
     let ticks = 0;
+    let day = todayISO();
     setInterval(() => {
       ticks++;
       Focus.tick();
       if (ticks % 20 === 0) { // every ~20s
         Tasks.checkReminders();
         checkDailyReminder();
+        if (todayISO() !== day) { // midnight rollover: new day, fresh dashboard
+          day = todayISO();
+          refresh();
+        }
       }
     }, 1000);
     Tasks.checkReminders();

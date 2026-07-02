@@ -116,10 +116,12 @@ const Focus = (() => {
 
   /* light-weight DOM update so we don't rebuild the view every second */
   function updateDisplay() {
-    const timeEl = $('#timer-time');
-    if (!timeEl) return;
     const t = ensureTimer();
     const remain = remainingSec();
+    // tab title counts down even when another view is open
+    document.title = t.running ? fmtClock(remain) + ' · LifeOS' : 'LifeOS — Personal Tracker';
+    const timeEl = $('#timer-time');
+    if (!timeEl) return;
     timeEl.textContent = fmtClock(remain);
     const fg = $('#ring-fg');
     if (fg) fg.style.strokeDashoffset = String(RING_C * (1 - remain / t.totalSec));
@@ -127,7 +129,6 @@ const Focus = (() => {
     if (btn) btn.textContent = t.running ? '⏸ Pause' : (remain === t.totalSec ? '▶ Start' : '▶ Resume');
     const modeEl = $('#timer-mode');
     if (modeEl) modeEl.textContent = t.mode === 'work' ? 'Focus' : 'Break';
-    document.title = t.running ? fmtClock(remain) + ' · LifeOS' : 'LifeOS — Personal Tracker';
   }
 
   function minutesOn(iso) {
