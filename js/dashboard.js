@@ -25,6 +25,7 @@ const Dashboard = (() => {
     const prios = week.priorities.filter(p => p.text);
     const events = Cal.upcoming(3);
     const habits = S().habits.filter(h => !h.archived);
+    const xp = Xplainery.summary();
 
     root.innerHTML =
       '<div class="hero"><h1>' + greeting() + '</h1>' +
@@ -71,6 +72,19 @@ const Dashboard = (() => {
           (Habits.isDone(h.id, today) ? '✓ ' : '') + esc(h.emoji) + ' ' + esc(h.name) + '</button>').join('') +
         '</div></div>' : '') +
       '</div><div class="dash-col">' +
+
+      // xplainery business snapshot
+      '<div class="card"><h2>🚀 Xplainery</h2>' +
+      (!xp.onboarded
+        ? '<div class="muted small" style="margin-bottom:10px">Your business HQ is ready — tell it about Xplainery to unlock your coach.</div>' +
+          '<button class="btn" data-nav="xplainery">Set up HQ</button>'
+        : '<div class="task-item"><span>🧠</span><div class="t-title small">' + esc(xp.topAdvice || 'All clear — keep the momentum.') + '</div></div>' +
+          '<div class="chip-row" style="margin-top:8px">' +
+          (xp.followupsDue ? '<span class="chip">📨 <b>' + xp.followupsDue + '</b> follow-up' + (xp.followupsDue === 1 ? '' : 's') + ' due</span>' : '') +
+          '<span class="chip">🎯 <b>' + xp.activeLeads + '</b> in pipeline</span>' +
+          '<span class="chip">📞 <b>' + xp.outreachToday + '</b> outreach today</span></div>' +
+          '<button class="btn secondary" data-nav="xplainery" style="margin-top:10px">Open HQ</button>') +
+      '</div>' +
 
       // weekly priorities
       '<div class="card"><h2>🧭 This week’s top 3</h2>' +

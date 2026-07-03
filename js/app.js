@@ -2,8 +2,8 @@
 'use strict';
 
 const App = (() => {
-  const ROUTES = ['today', 'tasks', 'habits', 'focus', 'calendar', 'plan', 'journal', 'content', 'spanish', 'russian', 'settings'];
-  const LEARN_SPLIT = 'spanish'; // sidebar section break before this route
+  const ROUTES = ['today', 'tasks', 'habits', 'focus', 'calendar', 'plan', 'journal', 'content', 'xplainery', 'spanish', 'russian', 'settings'];
+  const SECTIONS = { xplainery: 'Business', spanish: 'Learn' }; // sidebar section breaks before these routes
   let current = 'today';
 
   function applyTheme() {
@@ -23,7 +23,7 @@ const App = (() => {
     const mk = (id) =>
       '<button class="nav-item' + (id === current ? ' active' : '') + '" data-nav="' + id + '">' +
       '<span class="ico">' + Views[id].icon + '</span><span>' + Views[id].label + '</span></button>';
-    const side = ROUTES.map(id => (id === LEARN_SPLIT ? '<div class="nav-sep">Learn</div>' : '') + mk(id)).join('');
+    const side = ROUTES.map(id => (SECTIONS[id] ? '<div class="nav-sep">' + SECTIONS[id] + '</div>' : '') + mk(id)).join('');
     $('#nav').innerHTML = side;
     $('#mobile-nav').innerHTML = ROUTES.map(mk).join('');
     $$('[data-nav]', $('#nav')).forEach(b => b.onclick = () => go(b.getAttribute('data-nav')));
@@ -71,7 +71,7 @@ const App = (() => {
     if (Store.state.meta.welcomed) return;
     const m = openModal(
       '<h2>⚡ Welcome to LifeOS</h2>' +
-      '<p class="muted">Your personal system for tasks, habits, focus, content, journaling — plus a daily 🇪🇸 Spanish coach and 🇷🇺 Russian challenges. Everything is stored privately in this browser.</p>' +
+      '<p class="muted">Your personal system for tasks, habits, focus, content, journaling — plus your 🚀 Xplainery business HQ, a daily 🇪🇸 Spanish coach and 🇷🇺 Russian challenges. Everything is stored privately in this browser.</p>' +
       '<label class="field">What’s your name?<input id="wl-name" maxlength="40" placeholder="Your name" value="' + esc(Store.state.settings.name) + '"></label>' +
       '<div class="modal-actions"><button class="btn" id="wl-go">Let’s go 🚀</button></div>'
     );
