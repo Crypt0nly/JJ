@@ -27,6 +27,18 @@ const Store = (() => {
       focusTimer: null, // {mode,endTs,label,startedTs,totalSec,paused,remainSec}
       spanish: { current: 1, completed: {}, practice: {}, srs: {}, quiz: { asked: 0, correct: 0 } },
       russian: { current: 1, completed: {}, practice: {}, srs: {}, quiz: { asked: 0, correct: 0 } },
+      xplainery: {          // business HQ (see js/xplainery.js)
+        profile: { what: '', customer: '', problem: '', offer: '', channels: '', hours: '', edge: '' },
+        strategy: { mission: '', vision: '', values: '', positioning: '', pitch: '' },
+        leads: [],          // {id,name,channel,contact,value,stage,reached,notes,nextTouch,lastTouch,createdAt,wonAt}
+        finance: [],        // {id,date,kind:'income'|'expense',category,amount,notes}
+        legal: {},          // {itemId: {done}}
+        legalCustom: [],    // {id,cat,label}
+        outreach: {},       // {iso: touches}
+        review: {},         // {weekISO: {wins,blockers,learned,nextFocus}}
+        currency: '€',
+        meta: { onboarded: false, firstWonAt: null },
+      },
     };
   }
 

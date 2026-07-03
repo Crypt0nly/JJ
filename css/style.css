@@ -273,6 +273,18 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .content-card .t { font-weight: 700; overflow-wrap: anywhere; }
 .content-card .actions { display: flex; justify-content: space-between; margin-top: 8px; }
 
+/* ---------- business HQ ---------- */
+.coach-item { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-bottom: 1px solid var(--border); }
+.coach-item:last-child { border-bottom: none; }
+.coach-item .ico { font-size: 19px; width: 26px; text-align: center; flex-shrink: 0; }
+.coach-item .body { flex: 1; min-width: 0; }
+.coach-item .why { font-size: 12.5px; color: var(--text-faint); }
+.stat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; }
+.stat-tile { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.stat-tile .n { font-size: 19px; font-weight: 800; white-space: nowrap; }
+.stat-tile .l { font-size: 11px; color: var(--text-faint); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+.card.locked { opacity: .55; }
+
 /* ---------- language ---------- */
 .lang-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .lang-tab {

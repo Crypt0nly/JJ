@@ -1,7 +1,8 @@
 # ⚡ LifeOS — Personal Tracker & Language Coach
 
 Your private, all-in-one system for becoming your best self: tasks & reminders, habits,
-focus sessions, calendar, goals & weekly planning, journaling, a content pipeline —
+focus sessions, calendar, goals & weekly planning, journaling, a content pipeline,
+a **🚀 Xplainery business HQ** (coach, sales pipeline, finances, legal & strategy) —
 plus a **daily Spanish coach (60 lessons, A1 → A2+)** and **60 Russian challenges (A1 → A2)**
 with flashcards and spaced repetition.
 
@@ -42,9 +43,35 @@ pick your branch and `/ (root)`. Your tracker is then available on any device at
 | 🧭 **Plan** | Long-term goals with milestones per life area + weekly top-3 priorities and weekly review |
 | 📓 **Journal** | Daily mood, gratitude, win of the day, free notes; mood chart and streak |
 | 🎬 **Content** | Kanban pipeline for your content: Idea → Draft → Production → Editing → Published |
+| 🚀 **Xplainery** | Business HQ: adaptive coach ("next best moves"), self-tracking first-customer roadmap, sales pipeline (CRM), income/expense ledger, legal & ops checklists, strategy (mission, vision, offer, positioning), outreach streaks and weekly business reviews |
 | 🇪🇸 **Español** | 60 structured daily lessons (vocab + phrases + grammar + quiz), spaced-repetition flashcards, streaks |
 | 🇷🇺 **Русский** | 60 daily challenges that push A1 → A2 (real mini-tasks + quiz), flashcards, Cyrillic reference |
 | ⚙️ **Settings** | Name, theme, reminder time, timer lengths, backup export/import |
+
+## 🚀 How the business HQ works
+
+The **Xplainery** view is a command center for every side of the business, built around
+whatever your current goal is — starting with **goal #1: land the first paying customer**.
+
+- **Setup interview** — a 2-minute questionnaire (what you do, ideal customer, offer &
+  price, channels, hours/week, your strengths). The coach shapes its advice around your
+  answers; refine them anytime in the **Strategy** tab.
+- **🧠 HQ tab** — an adaptive coach that reads your real data (strategy gaps, pipeline,
+  due follow-ups, money, legal checklist, day of week) and surfaces your *next best
+  moves*, each with a one-tap "Go" or "add as today's task". Plus: a first-customer
+  roadmap that ticks itself off from your actual progress, business pulse stats, a daily
+  outreach counter with streaks, and a weekly business review.
+- **🧭 Strategy tab** — business profile, mission, vision, values, positioning and pitch.
+- **🤝 Pipeline tab** — a mini-CRM kanban: Prospects → Contacted → In talks → Proposal →
+  Won / Lost, with deal values and follow-up reminders. Winning your first deal triggers
+  a well-earned celebration 🎉 and unlocks the growth checklist.
+- **💰 Money tab** — income/expense ledger with monthly summaries and your currency.
+- **⚖️ Legal & Ops tab** — checklists for legal foundations, website & privacy, tools &
+  environment, and (after customer #1) growth. Add your own items; rules differ by
+  country, so treat them as prompts, not legal advice.
+
+Everything lives in the same local state as the rest of LifeOS and is included in
+Settings → Export backups.
 
 ## 🗣 How the language coaching works
 
